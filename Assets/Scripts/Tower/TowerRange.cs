@@ -4,22 +4,24 @@ using UnityEngine;
 public class TowerRange : MonoBehaviour
 {
     [SerializeField] private Tower data;
-    public List<GameObject> enemyList = new();
+    public List<EnemyHealth> enemyList = new();
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Enemy"))
         {
+            if (!other.TryGetComponent<EnemyHealth>(out var health)) return;
             Debug.Log(other.gameObject + "が当たった！");
-            if (!enemyList.Contains(other.gameObject)) 
+            if (!enemyList.Contains(health)) 
             {
-                enemyList.Add(other.gameObject);
+                enemyList.Add(health);
             }
         }
     }
     private void OnTriggerExit(Collider other)
     {
-        enemyList.Remove(other.gameObject);
+        if (!other.TryGetComponent<EnemyHealth>(out var health)) return;
+        enemyList.Remove(health);
     }
     /// <summary> 範囲円のデバッグ用 </summary>
     private void OnDrawGizmos()

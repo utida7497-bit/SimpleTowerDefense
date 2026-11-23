@@ -656,6 +656,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbda9788f6478fa40bb55abcf1925fa2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  data: {fileID: 11400000, guid: c2fa82452142efc4eb11a03916f55f0a, type: 2}
 --- !u!1 &1066800574
 GameObject:
   m_ObjectHideFlags: 0
@@ -845,6 +846,7 @@ GameObject:
   - component: {fileID: 1911851491}
   - component: {fileID: 1911851490}
   - component: {fileID: 1911851494}
+  - component: {fileID: 1911851495}
   m_Layer: 0
   m_Name: EnemySample
   m_TagString: Enemy
@@ -970,6 +972,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1911851495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911851489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b600a957a2baeb4a9cddb4d64a6ab9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 11400000, guid: b93b02302794a8f43a7c1127d18c5ce1, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
