@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e634caf58b0a1074fb2c87be09fbe02c, type: 3}
   m_Name: NormalTower
   m_EditorClassIdentifier: 
+  power: 10
   towerType: 0
   attackRadius: 5
   attackCooldown: 3

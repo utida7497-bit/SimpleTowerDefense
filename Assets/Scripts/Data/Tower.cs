@@ -3,6 +3,7 @@
 [CreateAssetMenu(fileName = "Tower", menuName = "Data/Tower")]
 public class Tower : ScriptableObject
 {
+    public float power;
     public Tower.TowerType towerType;
     public enum TowerType
     {
