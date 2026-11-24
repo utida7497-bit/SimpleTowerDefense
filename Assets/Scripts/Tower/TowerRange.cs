@@ -23,6 +23,7 @@ public class TowerRange : MonoBehaviour
         if (!other.TryGetComponent<EnemyHealth>(out var health)) return;
         enemyList.Remove(health);
     }
+
     /// <summary> 範囲円のデバッグ用 </summary>
     private void OnDrawGizmos()
     {

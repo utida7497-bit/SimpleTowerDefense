@@ -9,6 +9,9 @@ public class EnemyHealth : MonoBehaviour
     {
         nowHP = data.HP;
     }
+
+    /// <summary> その敵が攻撃を受けたときの処理 </summary>
+    /// <param name="damage"> 受けるダメージ </param>
     public void TakeDamage(float damage)
     {
         if (isDead) return;
@@ -16,6 +19,8 @@ public class EnemyHealth : MonoBehaviour
         Debug.Log(gameObject + "残りＨＰ："+ nowHP);
         if (nowHP <= 0) Die();
     }
+
+    /// <summary> その敵が倒されたときの処理 </summary>
     private void Die()
     {
         isDead = true;

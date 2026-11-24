@@ -4,6 +4,7 @@ using Cysharp.Threading.Tasks;
 public class TowerAttack : MonoBehaviour
 {
     [SerializeField] private Tower data;
+    [SerializeField] private TowerBullet bulletPrefab;
 
     TowerRange towerRange;
 
@@ -17,6 +18,7 @@ public class TowerAttack : MonoBehaviour
         Attack().Forget();
     }
 
+    /// <summary> 攻撃範囲内の敵をクールタイムごとに攻撃する </summary>
     private async UniTask Attack()
     {
         while (true) {
@@ -28,7 +30,8 @@ public class TowerAttack : MonoBehaviour
             if(towerRange.enemyList.Count <= 0)continue;
 
             Debug.Log(towerRange.enemyList[0]+"を攻撃！");
-            towerRange.enemyList[0].TakeDamage(data.power);
+            var bullet = Instantiate(bulletPrefab,transform.position, Quaternion.identity);
+            bullet.InitBullet(towerRange.enemyList[0], data.power);
 
             await UniTask.Delay(3000);
         }

@@ -657,6 +657,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   data: {fileID: 11400000, guid: c2fa82452142efc4eb11a03916f55f0a, type: 2}
+  bulletPrefab: {fileID: -2226661775623475851, guid: efb623acd4e992842845a0dbed2619d7, type: 3}
 --- !u!1 &1066800574
 GameObject:
   m_ObjectHideFlags: 0
