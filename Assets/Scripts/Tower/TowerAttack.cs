@@ -3,7 +3,7 @@ using Cysharp.Threading.Tasks;
 
 public class TowerAttack : MonoBehaviour
 {
-    [SerializeField] private Tower data;
+    [SerializeField] private Tower towerData;
     [SerializeField] private TowerBullet bulletPrefab;
 
     TowerRange towerRange;
@@ -31,7 +31,7 @@ public class TowerAttack : MonoBehaviour
 
             Debug.Log(towerRange.enemyList[0]+"を攻撃！");
             var bullet = Instantiate(bulletPrefab,transform.position, Quaternion.identity);
-            bullet.InitBullet(towerRange.enemyList[0], data.power);
+            bullet.InitBullet(towerRange.enemyList[0], towerData.power);
 
             await UniTask.Delay(3000);
         }

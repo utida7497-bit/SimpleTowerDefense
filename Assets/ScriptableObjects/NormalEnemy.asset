@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21ba72ad225a20e40b586c7d1ce5355c, type: 3}
   m_Name: NormalEnemy
   m_EditorClassIdentifier: 
+  DropCoins: 10
+  speed: 2
   HP: 30
+  enemyType: 0

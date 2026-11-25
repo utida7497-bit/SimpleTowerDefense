@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class TowerRange : MonoBehaviour
 {
-    [SerializeField] private Tower data;
+    [SerializeField] private Tower towerData;
     public List<EnemyHealth> enemyList = new();
 
     private void OnTriggerEnter(Collider other)
@@ -30,6 +30,6 @@ public class TowerRange : MonoBehaviour
         Vector3 gizmoPosition = transform.position;
         gizmoPosition.y = 1f;
         UnityEditor.Handles.color = Color.red;
-        UnityEditor.Handles.DrawWireDisc(gizmoPosition, Vector3.up, data.attackRadius);
+        UnityEditor.Handles.DrawWireDisc(gizmoPosition, Vector3.up, towerData.attackRadius);
     }
 }

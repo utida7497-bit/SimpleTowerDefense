@@ -1,16 +1,20 @@
 ﻿using UnityEngine;
+using UnityEngine.AI;
 
 public class EnemyMove : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    NavMeshAgent agent;
+    [SerializeField] private Enemy enemyData;
+    [SerializeField] Transform target;
+
+    private void Awake()
     {
-        
+        agent = GetComponent<NavMeshAgent>();
+        agent.speed = enemyData.speed;
+    }
+    void Start()
+    {      
+      agent.SetDestination(target.transform.position);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

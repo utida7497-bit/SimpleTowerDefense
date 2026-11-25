@@ -1,13 +1,13 @@
 ﻿using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
-    [SerializeField] private Enemy data;
+    [SerializeField] private Enemy enemyData;
     private float nowHP;
     private bool isDead = false;
 
     private void Awake()
     {
-        nowHP = data.HP;
+        nowHP = enemyData.HP;
     }
 
     /// <summary> その敵が攻撃を受けたときの処理 </summary>
