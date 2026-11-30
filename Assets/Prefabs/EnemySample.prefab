@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6668258615177753104}
   - component: {fileID: 5225428684953061197}
   - component: {fileID: -2595981520935999066}
-  - component: {fileID: -119333521201359152}
+  - component: {fileID: 9166538716940752806}
   m_Layer: 0
   m_Name: EnemySample
   m_TagString: Enemy
@@ -168,7 +168,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyData: {fileID: 11400000, guid: b93b02302794a8f43a7c1127d18c5ce1, type: 2}
   target: {fileID: 0}
---- !u!195 &-119333521201359152
+--- !u!195 &9166538716940752806
 NavMeshAgent:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

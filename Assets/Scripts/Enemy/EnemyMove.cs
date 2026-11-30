@@ -16,5 +16,8 @@ public class EnemyMove : MonoBehaviour
     {      
       agent.SetDestination(target.transform.position);
     }
-
+    public void InitEnemy(Transform goal)
+    {
+        this.target = goal;
+    }
 }
