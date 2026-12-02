@@ -1,10 +1,26 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TowerRange : MonoBehaviour
 {
     [SerializeField] private Tower towerData;
     public List<EnemyHealth> enemyList = new();
+
+    private void Update()
+    {
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            //ReadValueで値を取り出す
+            Vector2 mousePos = Mouse.current.position.ReadValue();
+            Ray ray = Camera.main.ScreenPointToRay(mousePos);
+
+            if(Physics.Raycast(ray,out RaycastHit hit))
+            {
+                Debug.Log(hit.collider.name+"があたった！");
+            }
+        }
+    }
 
     private void OnTriggerEnter(Collider other)
     {
