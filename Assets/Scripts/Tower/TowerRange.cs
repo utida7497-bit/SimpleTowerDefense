@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.HID;
 
 public class TowerRange : MonoBehaviour
 {
@@ -17,8 +18,19 @@ public class TowerRange : MonoBehaviour
 
             if(Physics.Raycast(ray,out RaycastHit hit))
             {
-                Debug.Log(hit.collider.name+"があたった！");
+                CheckHit(hit);
             }
+        }
+    }
+    private void CheckHit(RaycastHit hit)
+    {
+        if (hit.collider.TryGetComponent<TowerRange>(out var towerRange))
+        {
+            Debug.Log($"{towerRange}をクリックした！");
+        }
+        else
+        {
+            Debug.Log($"それ以外をクリックした！");
         }
     }
 
