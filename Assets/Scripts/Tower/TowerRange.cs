@@ -18,9 +18,9 @@ public class TowerRange : MonoBehaviour
         {
             float angle = 2f*Mathf.PI*i/segments;
             points[i] = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * towerData.attackRadius;
-            points[i].y = -transform.position.y + 0.03f;
+            points[i].y = (-transform.position.y + 0.03f) / transform.lossyScale.y;
         }
-        Debug.Log(transform.position.y);
+        Debug.Log(transform.lossyScale.y);
         lineRenderer.positionCount = points.Length;
         lineRenderer.SetPositions(points);
         SetCircleVisible(false);
