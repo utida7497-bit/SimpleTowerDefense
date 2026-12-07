@@ -1,11 +1,30 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-
+[RequireComponent(typeof(LineRenderer))]
 public class TowerRange : MonoBehaviour
 {
     [SerializeField] private Tower towerData;
     public List<EnemyHealth> enemyList = new();
+    LineRenderer lineRenderer;
+
+    private void Awake()
+    {
+        lineRenderer = GetComponent<LineRenderer>();
+
+        int segments = 64;
+        Vector3[] points = new Vector3[segments];
+        for (int i = 0; i < segments; i++)
+        {
+            float angle = 2f*Mathf.PI*i/segments;
+            points[i] = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * towerData.attackRadius;
+            points[i].y = -transform.position.y + 0.03f;
+        }
+        Debug.Log(transform.position.y);
+        lineRenderer.positionCount = points.Length;
+        lineRenderer.SetPositions(points);
+        SetCircleVisible(false);
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -33,4 +52,9 @@ public class TowerRange : MonoBehaviour
         UnityEditor.Handles.color = Color.red;
         UnityEditor.Handles.DrawWireDisc(gizmoPosition, Vector3.up, towerData.attackRadius);
     }
+    public void SetCircleVisible(bool visible)
+    {
+        lineRenderer.enabled = visible;
+    }
+
 }
