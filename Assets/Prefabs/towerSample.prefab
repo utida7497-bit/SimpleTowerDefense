@@ -190,7 +190,7 @@ GameObject:
   - component: {fileID: 3731130819169657102}
   - component: {fileID: 8141624155119405100}
   m_Layer: 0
-  m_Name: towerSample
+  m_Name: TowerSample
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

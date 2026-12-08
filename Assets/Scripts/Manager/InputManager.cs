@@ -3,23 +3,35 @@ using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
+    [SerializeField] private Tower towerData;
+
     private TowerRange selectedRange;
+    private GameObject ghost; 
+
+    private void Awake()
+    {
+        ghost = Instantiate(towerData.towerGhost);
+        ghost.SetActive(false); 
+    }
+
     private void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            //ReadValueで値を取り出す
-            Vector2 mousePos = Mouse.current.position.ReadValue();
-            Ray ray = Camera.main.ScreenPointToRay(mousePos);
+        //ReadValueで値を取り出す
+        Vector2 mousePos = Mouse.current.position.ReadValue();
+        Ray ray = Camera.main.ScreenPointToRay(mousePos);
 
-            if (Physics.Raycast(ray, out RaycastHit hit,Mathf.Infinity,~0,QueryTriggerInteraction.Ignore))
-            {
-                CheckHit(hit);
-            }
+        bool isHit = Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, ~0, QueryTriggerInteraction.Ignore);
+
+        if (isHit) CheckHover(hit); //当たっている間true
+        else HideCandidate();
+
+        if (Mouse.current.leftButton.wasPressedThisFrame && isHit) //当たった瞬間
+        {
+            CheckHit(hit);
         }
     }
 
-    /// <summary> rayが当たったオブジェクトが何か確認する </summary>
+    /// <summary> クリックしたオブジェクトが何か確認する </summary>
     /// <param name="hit">rayを飛ばして当たったオブジェクト</param>
     private void CheckHit(RaycastHit hit)
     {
@@ -36,10 +48,32 @@ public class InputManager : MonoBehaviour
             SelectTower(null);
         }
     }
-    public void SelectTower(TowerRange tower)
+
+    /// <summary> マウスが当たっているオブジェクトが何か確認する </summary>
+    private void CheckHover(RaycastHit hit)
+    {
+        /*if (hit.collider.TryGetComponent<StageGrid>(out var stageGrid))
+        {
+            // マスを聞いて、空いてれば候補を出す
+        }
+        else
+        {
+            HideCandidate();
+        }*/
+    }
+
+    /// <summary> 候補の非表示 </summary>
+    private void HideCandidate()
+    {
+        ghost.SetActive(false);
+    }
+
+    /// <summary> 塔の攻撃範囲の表示非表示 </summary>
+    private void SelectTower(TowerRange tower)
     {
         if (selectedRange != null) selectedRange.SetCircleVisible(false);
         selectedRange = tower;
         if (selectedRange != null) selectedRange.SetCircleVisible(true);
     }
+    
 }

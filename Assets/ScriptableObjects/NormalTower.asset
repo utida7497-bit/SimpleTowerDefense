@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: NormalTower
   m_EditorClassIdentifier: 
   power: 10
-  towerType: 0
   attackRadius: 5
   attackCooldown: 3
+  towerGhost: {fileID: 7479917050247640003, guid: 61e2b569aa0c1ed4ebc46cfa18c684a9, type: 3}
+  towerType: 0

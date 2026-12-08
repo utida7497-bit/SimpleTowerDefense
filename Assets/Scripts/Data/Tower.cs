@@ -6,6 +6,7 @@ public class Tower : ScriptableObject
     public float power;
     public float attackRadius = 10f;
     public float attackCooldown = 3f;
+    public GameObject towerGhost;
 
     public Tower.TowerType towerType;
     public enum TowerType
