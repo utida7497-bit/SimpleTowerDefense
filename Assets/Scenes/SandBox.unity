@@ -376,6 +376,7 @@ GameObject:
   - component: {fileID: 640749476}
   - component: {fileID: 640749475}
   - component: {fileID: 640749474}
+  - component: {fileID: 640749478}
   m_Layer: 0
   m_Name: Wall (1)
   m_TagString: Untagged
@@ -472,6 +473,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &640749478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640749473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7466d87896968c42bd49f1955accf41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &929471421
 GameObject:
   m_ObjectHideFlags: 0
@@ -1270,6 +1283,7 @@ GameObject:
   - component: {fileID: 1827908106}
   - component: {fileID: 1827908105}
   - component: {fileID: 1827908104}
+  - component: {fileID: 1827908108}
   m_Layer: 0
   m_Name: Wall
   m_TagString: Untagged
@@ -1366,6 +1380,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1827908108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1827908103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7466d87896968c42bd49f1955accf41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2052620437
 GameObject:
   m_ObjectHideFlags: 0

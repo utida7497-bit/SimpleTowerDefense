@@ -52,14 +52,16 @@ public class InputManager : MonoBehaviour
     /// <summary> マウスが当たっているオブジェクトが何か確認する </summary>
     private void CheckHover(RaycastHit hit)
     {
-        /*if (hit.collider.TryGetComponent<StageGrid>(out var stageGrid))
+        if (hit.collider.TryGetComponent<StageGlid>(out var stageGlid) 
+            && stageGlid.TryGetCell(hit.point, out var cell))
         {
             // マスを聞いて、空いてれば候補を出す
+            Debug.Log(cell);
         }
         else
         {
             HideCandidate();
-        }*/
+        }
     }
 
     /// <summary> 候補の非表示 </summary>
