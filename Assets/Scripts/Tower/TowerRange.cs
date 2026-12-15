@@ -44,14 +44,6 @@ public class TowerRange : MonoBehaviour
         enemyList.Remove(health);
     }
 
-    /// <summary> 範囲円のデバッグ用 </summary>
-    private void OnDrawGizmos()
-    {
-        Vector3 gizmoPosition = transform.position;
-        gizmoPosition.y = 1f;
-        UnityEditor.Handles.color = Color.red;
-        UnityEditor.Handles.DrawWireDisc(gizmoPosition, Vector3.up, towerData.attackRadius);
-    }
     public void SetCircleVisible(bool visible)
     {
         lineRenderer.enabled = visible;

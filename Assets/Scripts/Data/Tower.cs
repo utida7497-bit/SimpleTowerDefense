@@ -4,7 +4,7 @@
 public class Tower : ScriptableObject
 {
     public float power;
-    public float attackRadius = 10f;
+    public float attackRadius = 1.5f;
     public float attackCooldown = 3f;
     public GameObject towerGhost;
 
