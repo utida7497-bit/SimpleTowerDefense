@@ -55,8 +55,8 @@ public class InputManager : MonoBehaviour
         if (hit.collider.TryGetComponent<StageGlid>(out var stageGlid) 
             && stageGlid.TryGetCell(hit.point, out var cell))
         {
-            // マスを聞いて、空いてれば候補を出す
-            Debug.Log(cell);
+            ghost.transform.position = stageGlid.GetCellCenter(cell);
+            ghost.SetActive(true);
         }
         else
         {

@@ -1,8 +1,10 @@
 ﻿using UnityEngine;
 public class StageGlid : MonoBehaviour
 {
-    /// <summary> どのマスを選択しているか知らせる </summary>
-    /// <param name="hitPoint">rayが当たったオブジェクトの位置</param>
+    const float topLocalY = 0.5f;
+
+    /// <summary> ray先がどのマスに含まれているか </summary>
+    /// <param name="hitPoint">rayが当たった位置</param>
     public bool TryGetCell(Vector3 hitPoint,out Vector2Int cell)
     {
         Vector3 local = transform.InverseTransformPoint(hitPoint);
@@ -19,5 +21,17 @@ public class StageGlid : MonoBehaviour
 
         cell = new Vector2Int(x, y);
         return true;
+    }
+    /// <summary> ray先の中心座標を出す </summary>
+    /// <param name="cell">rayが当たった位置</</param>
+    public Vector3 GetCellCenter(Vector2Int cell)
+    {
+        int cellnumX = Mathf.RoundToInt(transform.lossyScale.x);    //個数
+        int cellnumZ = Mathf.RoundToInt(transform.lossyScale.z);
+
+        float localX =((cell.x + 0.5f) / cellnumX - 0.5f);
+        float localZ =((cell.y + 0.5f) / cellnumZ - 0.5f);
+        Vector3 localCenter = new(localX, topLocalY, localZ);
+        return transform.TransformPoint(localCenter);
     }
 }
