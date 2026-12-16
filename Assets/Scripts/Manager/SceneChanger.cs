@@ -2,7 +2,7 @@
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 
-public class GameSceneManager : MonoBehaviour
+public class SceneChanger : MonoBehaviour
 {
     private void Update()
     {

@@ -1,7 +1,10 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 public class StageGlid : MonoBehaviour
 {
     const float topLocalY = 0.5f;
+
+    private HashSet<Vector2Int> occupiedCells = new();
 
     /// <summary> ray先がどのマスに含まれているか </summary>
     /// <param name="hitPoint">rayが当たった位置</param>
@@ -33,5 +36,15 @@ public class StageGlid : MonoBehaviour
         float localZ =((cell.y + 0.5f) / cellnumZ - 0.5f);
         Vector3 localCenter = new(localX, topLocalY, localZ);
         return transform.TransformPoint(localCenter);
+    }
+
+    public bool IsOccupied(Vector2Int cell)
+    {
+        return occupiedCells.Contains(cell);
+    }
+
+    public void Occupy(Vector2Int cell)
+    {
+        occupiedCells.Add(cell);
     }
 }

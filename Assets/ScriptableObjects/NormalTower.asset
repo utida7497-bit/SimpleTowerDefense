@@ -16,4 +16,5 @@ MonoBehaviour:
   attackRadius: 5
   attackCooldown: 3
   towerGhost: {fileID: 7479917050247640003, guid: 61e2b569aa0c1ed4ebc46cfa18c684a9, type: 3}
+  towerPrefab: {fileID: 8413844549709407183, guid: 1a08d5066bfb1b64ca75b1e4fbd60240, type: 3}
   towerType: 0

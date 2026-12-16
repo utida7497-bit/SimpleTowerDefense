@@ -35,6 +35,16 @@ public class InputManager : MonoBehaviour
     /// <param name="hit">rayを飛ばして当たったオブジェクト</param>
     private void CheckHit(RaycastHit hit)
     {
+        if (hit.collider.TryGetComponent<StageGlid>(out var stageGlid)
+            && stageGlid.TryGetCell(hit.point, out var cell)
+            && !stageGlid.IsOccupied(cell))
+        {
+            stageGlid.Occupy(cell);
+            Instantiate(towerData.towerPrefab,stageGlid.GetCellCenter(cell),Quaternion.identity);
+            HideCandidate();
+            return;
+        }
+
         var towerRange = hit.collider.GetComponentInChildren<TowerRange>();
         if (towerRange != null)
         {
@@ -53,7 +63,8 @@ public class InputManager : MonoBehaviour
     private void CheckHover(RaycastHit hit)
     {
         if (hit.collider.TryGetComponent<StageGlid>(out var stageGlid) 
-            && stageGlid.TryGetCell(hit.point, out var cell))
+            && stageGlid.TryGetCell(hit.point, out var cell)
+            && !stageGlid.IsOccupied(cell))
         {
             ghost.transform.position = stageGlid.GetCellCenter(cell);
             ghost.SetActive(true);
